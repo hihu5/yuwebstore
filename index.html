@@ -2,26 +2,34 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>YsufWeb</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--red:#ff4b4b;--grn:#5ed17a;--yel:#ffd93d;--blu:#5cc8ff;--pur:#c3a1ff;--hf:Impact,"Arial Black","Haettenschweiler",sans-serif}
-body{font-family:"Comic Sans MS","Chalkboard SE","Segoe UI",Arial,sans-serif;background-color:#f6f2e8;color:#111;min-height:100vh;overflow-x:hidden;
- background-image:radial-gradient(#0002 1.3px,transparent 1.8px);background-size:9px 9px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--red:#ff4b4b;--grn:#5ed17a;--yel:#ffd93d;--blu:#5cc8ff;--pur:#c3a1ff;--org:#ff9f43;--mag:#ff7ad9;--lime:#b9f56b;--hf:Impact,"Arial Black","Haettenschweiler",sans-serif;--c:var(--yel)}
+html,body{height:100%}
+body{font-family:"Comic Sans MS","Chalkboard SE","Segoe UI",Arial,sans-serif;color:#111;display:flex;align-items:center;justify-content:center;overflow:hidden;
+ background-color:#222;background-image:radial-gradient(#ffffff14 1.6px,transparent 2px);background-size:10px 10px}
 
-/* ===== INTRO MANGA ===== */
-#intro{position:fixed;inset:0;z-index:400;background:#fff;overflow:hidden;cursor:pointer;transition:opacity .7s,transform .7s}
+/* ===== PHONE ===== */
+.phone{position:relative;width:min(430px,100vw);height:min(100vh,880px);height:min(100dvh,880px);display:flex;flex-direction:column;overflow:hidden;
+ background-color:#f6f2e8;background-image:radial-gradient(#0002 1.3px,transparent 1.8px);background-size:9px 9px}
+@media(min-width:520px){.phone{border:8px solid #000;border-radius:46px;box-shadow:0 0 0 4px var(--yel),16px 16px 0 4px #000}}
+@media(max-width:519px){.phone{height:100vh;height:100dvh}}
+
+/* ===== INTRO ===== */
+#intro{position:absolute;inset:0;z-index:600;background:#fff;overflow:hidden;cursor:pointer;transition:opacity .7s,transform .7s}
 #intro.hide{opacity:0;transform:scale(1.15);pointer-events:none}
 #intro::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#0003 2px,transparent 2.5px);background-size:12px 12px}
-.rays{position:absolute;left:-60%;top:-60%;width:220%;height:220%;background:repeating-conic-gradient(#000 0 1.6deg,#fff 1.6deg 5deg);
+.rays{position:absolute;left:-60%;top:-30%;width:220%;aspect-ratio:1;background:repeating-conic-gradient(#000 0 1.6deg,#fff 1.6deg 5deg);
  -webkit-mask-image:radial-gradient(circle,transparent 18%,#000 62%);mask-image:radial-gradient(circle,transparent 18%,#000 62%);animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.burst{position:absolute;left:50%;top:44%;width:min(120vw,900px);height:min(120vw,900px);transform:translate(-50%,-50%) scale(0);background:var(--yel);animation:bpop .45s .1s cubic-bezier(.2,1.6,.4,1) forwards}
-.burst.b2{background:#000;width:min(128vw,950px);height:min(128vw,950px);animation-delay:.05s}
+.burst{position:absolute;left:50%;top:42%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);background:var(--yel);animation:bpop .45s .1s cubic-bezier(.2,1.6,.4,1) forwards}
+.burst.b2{background:#000;width:158%;animation-delay:.05s}
 @keyframes bpop{to{transform:translate(-50%,-50%) scale(1)}}
-.ttl{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);display:flex;justify-content:center;gap:clamp(0px,.4vw,6px);z-index:3}
-.ttl span{font-family:var(--hf);font-size:clamp(56px,15vw,210px);line-height:1;color:#fff;-webkit-text-stroke:clamp(4px,.9vw,10px) #000;paint-order:stroke fill;text-shadow:clamp(3px,.7vw,8px) clamp(3px,.7vw,8px) 0 #000;opacity:0;transform:scale(5) rotate(-12deg);animation:slam .35s cubic-bezier(.2,1.4,.4,1) forwards}
+.ttl{position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);display:flex;justify-content:center;gap:2px;z-index:3}
+.ttl span{font-family:var(--hf);font-size:min(15vw,66px);line-height:1;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:4px 4px 0 #000;opacity:0;transform:scale(5) rotate(-12deg);animation:slam .35s cubic-bezier(.2,1.4,.4,1) forwards}
 .ttl span:nth-child(1){color:var(--yel);animation-delay:.4s}
 .ttl span:nth-child(2){color:#fff;animation-delay:.58s}
 .ttl span:nth-child(3){color:var(--red);animation-delay:.76s}
@@ -31,228 +39,351 @@ body{font-family:"Comic Sans MS","Chalkboard SE","Segoe UI",Arial,sans-serif;bac
 .ttl span:nth-child(7){color:var(--yel);animation-delay:1.48s}
 @keyframes slam{60%{opacity:1;transform:scale(.9) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 #intro.shake .ttl{animation:shake .4s 1.8s}
-@keyframes shake{0%,100%{transform:translateY(-50%)}20%{transform:translate(-12px,-52%)}40%{transform:translate(10px,-48%)}60%{transform:translate(-8px,-51%)}80%{transform:translate(6px,-49%)}}
-.sfx{position:absolute;z-index:4;font-family:var(--hf);color:var(--red);-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:5px 5px 0 #000;opacity:0;transform:scale(0) rotate(-14deg);animation:sfx .3s 1.8s cubic-bezier(.2,1.6,.4,1) forwards}
-.sfx.s1{top:6%;left:5%;font-size:clamp(44px,12vw,120px)}
-.sfx.s2{top:12%;right:5%;font-size:clamp(34px,9vw,90px);color:var(--yel);animation-name:sfx2;animation-delay:2s}
+@keyframes shake{0%,100%{transform:translateY(-50%)}20%{transform:translate(-9px,-52%)}40%{transform:translate(8px,-48%)}60%{transform:translate(-6px,-51%)}80%{transform:translate(4px,-49%)}}
+.sfx{position:absolute;z-index:4;font-family:var(--hf);color:var(--red);-webkit-text-stroke:4px #000;paint-order:stroke fill;text-shadow:4px 4px 0 #000;opacity:0;transform:scale(0) rotate(-14deg);animation:sfx .3s 1.8s cubic-bezier(.2,1.6,.4,1) forwards}
+.sfx.s1{top:6%;left:5%;font-size:min(14vw,60px)}
+.sfx.s2{top:12%;right:5%;font-size:min(10vw,44px);color:var(--yel);animation-name:sfx2;animation-delay:2s}
 @keyframes sfx{to{opacity:1;transform:scale(1) rotate(-8deg)}}
 @keyframes sfx2{to{opacity:1;transform:scale(1) rotate(9deg)}}
-.bubble{position:absolute;left:50%;bottom:9%;transform:translateX(-50%) scale(0);z-index:5;background:#fff;border:5px solid #000;border-radius:50%/60%;padding:20px 34px;font-family:var(--hf);font-size:clamp(20px,5vw,40px);letter-spacing:2px;white-space:nowrap;box-shadow:7px 7px 0 #000;animation:bub .35s 2.4s cubic-bezier(.2,1.6,.4,1) forwards}
-.bubble::after{content:"";position:absolute;left:30%;top:-30px;border:18px solid transparent;border-bottom:30px solid #000;transform:rotate(-12deg)}
+.bubble{position:absolute;left:50%;bottom:12%;transform:translateX(-50%) scale(0);z-index:5;background:#fff;border:4px solid #000;border-radius:50%/60%;padding:14px 26px;font-family:var(--hf);font-size:min(6vw,24px);letter-spacing:2px;white-space:nowrap;box-shadow:5px 5px 0 #000;animation:bub .35s 2.4s cubic-bezier(.2,1.6,.4,1) forwards}
+.bubble::after{content:"";position:absolute;left:30%;top:-26px;border:14px solid transparent;border-bottom:26px solid #000;transform:rotate(-12deg)}
 @keyframes bub{to{transform:translateX(-50%) scale(1)}}
-.skip{position:absolute;right:12px;bottom:10px;font-size:12px;z-index:6;background:#000;color:#fff;padding:3px 8px}
+.skip{position:absolute;right:10px;bottom:10px;font-size:11px;z-index:6;background:#000;color:#fff;padding:3px 8px}
 
-/* ===== APP ===== */
-#app{display:none;animation:fade .7s}
-@keyframes fade{from{opacity:0;transform:scale(1.04)}to{opacity:1}}
-header{background:#fff;border-bottom:6px solid #000;padding:20px 14px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;
- background-image:repeating-conic-gradient(from 0deg at 50% 120%,#0000 0 3deg,#0001 3deg 4deg)}
-.logo{font-family:var(--hf);font-size:clamp(46px,11vw,84px);line-height:1;color:var(--yel);-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:6px 6px 0 #000;letter-spacing:3px;transform:rotate(-2deg)}
-.dash{font-family:var(--hf);font-size:20px;letter-spacing:6px;background:#000;color:#fff;border:4px solid #000;padding:8px 46px;cursor:pointer;box-shadow:5px 5px 0 var(--yel);transform:skew(-8deg);transition:.12s;text-transform:uppercase}
-.dash:hover{transform:skew(-8deg) translate(-2px,-2px);box-shadow:7px 7px 0 var(--yel)}
-.dash.active{background:var(--yel);color:#000;box-shadow:5px 5px 0 #000}
-nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-nav button{font-family:var(--hf);font-size:16px;letter-spacing:1px;text-transform:uppercase;color:#000;border:4px solid #000;padding:10px 16px;cursor:pointer;box-shadow:5px 5px 0 #000;transition:.12s;
- background-image:radial-gradient(#0003 1.3px,transparent 1.8px);background-size:7px 7px}
-nav button[data-tab=akun]{background-color:var(--red)}
-nav button[data-tab=jasa]{background-color:var(--grn)}
-nav button[data-tab=script]{background-color:var(--yel)}
-nav button[data-tab=delta]{background-color:var(--blu)}
-nav button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-nav button.active{transform:translate(4px,4px);box-shadow:1px 1px 0 #000;outline:4px solid #000;outline-offset:3px}
-main{max-width:1150px;margin:30px auto 70px;padding:0 16px}
-section{display:none}section.active{display:block}
+/* ===== APP BAR ===== */
+.appbar{flex:none;position:relative;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 12px 10px;background:#fff;border-bottom:5px solid #000;
+ background-image:repeating-conic-gradient(from 0deg at 50% 160%,#0000 0 3deg,#0001 3deg 4deg)}
+.brand{flex:1;font-family:var(--hf);font-size:30px;letter-spacing:2px;line-height:1;color:var(--yel);-webkit-text-stroke:4px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;transform:rotate(-1.5deg)}
+.lapor{font-family:var(--hf);letter-spacing:1px;font-size:13px;background:var(--red);color:#fff;border:3px solid #000;padding:7px 12px;cursor:pointer;box-shadow:3px 3px 0 #000;text-transform:uppercase}
+.lapor:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
 
-.t-dasbor{--c:var(--yel)}
+/* ===== SCREEN ===== */
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 14px 26px;-webkit-overflow-scrolling:touch}
+.screen::-webkit-scrollbar{width:0}
+.page{display:none}
+.page.active{display:block;animation:pgin .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes pgin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+
+.t-home{--c:var(--blu)}
+.t-script{--c:var(--yel)}
 .t-akun{--c:var(--red)}
 .t-jasa{--c:var(--grn)}
-.t-script{--c:var(--yel)}
 .t-delta{--c:var(--blu)}
+.t-foto{--c:var(--mag)}
+.t-skip{--c:var(--lime)}
+.t-support{--c:var(--org)}
 
-.banner{position:relative;background-color:var(--c);border:5px solid #000;box-shadow:8px 8px 0 #000;padding:26px 24px;margin:6px 0 34px;overflow:hidden;
- background-image:repeating-conic-gradient(from 0deg at 92% 50%,#0000 0 3deg,#0003 3deg 4deg)}
-.banner h2{font-family:var(--hf);font-size:clamp(34px,7vw,64px);line-height:1;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:4px 4px 0 #000;text-transform:uppercase;letter-spacing:2px;position:relative;z-index:2}
-.banner::after{content:attr(data-sfx);position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(-8deg);font-family:var(--hf);font-size:clamp(34px,8vw,80px);color:#fff;-webkit-text-stroke:4px #000;paint-order:stroke fill;opacity:.95}
+.banner{position:relative;background:var(--c);border:4px solid #000;box-shadow:6px 6px 0 #000;padding:16px 14px;margin:2px 0 22px;overflow:hidden;
+ background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 14px,transparent 14px 28px);background-size:39.6px 39.6px;animation:stripes 3s linear infinite}
+@keyframes stripes{to{background-position:39.6px 0}}
+.banner h2{position:relative;z-index:2;font-family:var(--hf);font-size:clamp(26px,8vw,36px);line-height:1;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;text-transform:uppercase;letter-spacing:1px}
+.banner::after{content:attr(data-sfx);position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(-8deg);font-family:var(--hf);font-size:34px;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;opacity:.95}
 
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;margin-bottom:30px}
-.stat{background:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:14px;text-align:center;transition:.12s;background-image:radial-gradient(#0002 1.2px,transparent 1.7px);background-size:8px 8px}
-.stat:nth-child(odd){transform:rotate(-1.2deg)}.stat:nth-child(even){transform:rotate(1deg)}
-.stat.go{cursor:pointer}.stat.go:hover{transform:translate(-3px,-3px) rotate(0);box-shadow:9px 9px 0 #000}
-.stat b{display:block;font-family:var(--hf);font-size:44px;line-height:1;color:var(--yel);-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000}
-.stat span{font-size:12px;font-weight:700;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.stat{background:#fff;border:4px solid #000;box-shadow:4px 4px 0 #000;padding:8px 4px;text-align:center;background-image:radial-gradient(#0002 1.2px,transparent 1.7px);background-size:7px 7px;animation:pop .45s backwards}
+.stat.go{cursor:pointer}.stat.go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.stat b{display:block;font-family:var(--hf);font-size:30px;line-height:1.1;color:var(--yel);-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000}
+.stat span{font-size:10px;font-weight:700;text-transform:uppercase}
 
-.panel{position:relative;background:#fff;border:5px solid #000;box-shadow:8px 8px 0 #000;padding:24px 22px 20px;margin:42px 0 30px;line-height:1.7;font-size:15px}
-.panel h3{position:absolute;top:-26px;left:14px;font-family:var(--hf);font-size:22px;letter-spacing:2px;background:#000;color:#fff;padding:5px 18px;transform:skew(-8deg);text-transform:uppercase}
-.panel ul{margin:8px 0 0 22px}.panel li{margin:7px 0}
-.panel.bub{border-radius:30px}
-.panel.bub::after{content:"";position:absolute;left:46px;bottom:-34px;border:18px solid transparent;border-top:34px solid #000}
-.panel.warn{background:#fff3a0;background-image:repeating-linear-gradient(135deg,#0000 0 14px,#0001 14px 16px)}
+.panel{position:relative;background:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:22px 16px 16px;margin:34px 0 22px;line-height:1.65;font-size:13.5px}
+.panel h3{position:absolute;top:-20px;left:10px;font-family:var(--hf);font-size:17px;letter-spacing:2px;background:#000;color:#fff;padding:4px 14px;transform:skew(-8deg);text-transform:uppercase}
+.panel ul{margin:6px 0 0 18px}.panel li{margin:6px 0}
+.panel.bub{border-radius:24px}
+.panel.warn{background:#fff3a0;background-image:repeating-linear-gradient(135deg,#0000 0 12px,#0001 12px 14px)}
 .panel.warn h3{background:var(--red)}
-.panel.warn::before{content:"!";position:absolute;right:-14px;top:-26px;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;border:4px solid #000;font-family:var(--hf);font-size:34px;text-align:center;line-height:44px;transform:rotate(12deg);box-shadow:3px 3px 0 #000}
-.fl-row{border:3px solid #000;background:#fff;padding:10px;margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;box-shadow:3px 3px 0 #000}
+.fl-row{border:3px solid #000;background:#fff;padding:10px;margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;box-shadow:3px 3px 0 #000;font-size:12.5px}
 .fl-row b{font-family:var(--hf);letter-spacing:1px}
 
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
-.tools input,.tools select,.modal input,.modal select,.modal textarea{font-family:inherit;font-size:15px;padding:11px;background:#fff;color:#111;border:3px solid #000;outline:none;box-shadow:3px 3px 0 #000}
-.tools input,.tools select{flex:1;min-width:150px}
-.tools input:focus,.modal input:focus,.modal textarea:focus{background:#fffbe0}
-.btn{font-family:var(--hf);font-size:16px;letter-spacing:1px;text-transform:uppercase;padding:11px 20px;cursor:pointer;background:var(--c);color:#000;border:4px solid #000;box-shadow:5px 5px 0 #000;transition:.1s;text-decoration:none;display:inline-block}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #000}
-.btn.gray{background:#ddd}
-.btn.red{background:var(--red);color:#fff}
-.btn.sm{padding:7px 12px;font-size:13px;box-shadow:3px 3px 0 #000}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tools input,.tools select,.modal input,.modal select,.modal textarea,.fform input,.fform textarea{font-family:inherit;font-size:14px;padding:10px;background:#fff;color:#111;border:3px solid #000;outline:none;box-shadow:3px 3px 0 #000;width:100%}
+.tools input{flex:1 1 150px;width:auto}.tools select{flex:1 1 120px;width:auto}
+.tools input:focus,.modal input:focus,.modal textarea:focus,.fform input:focus,.fform textarea:focus{background:#fffbe0}
+.btn{font-family:var(--hf);font-size:15px;letter-spacing:1px;text-transform:uppercase;padding:10px 16px;cursor:pointer;background:var(--c);color:#000;border:4px solid #000;box-shadow:4px 4px 0 #000;transition:.1s;text-decoration:none;display:inline-block;text-align:center}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.btn.gray{background:#ddd}.btn.red{background:var(--red);color:#fff}
+.btn.sm{padding:6px 10px;font-size:12px;box-shadow:3px 3px 0 #000}
 .btn:disabled{background:#999;cursor:not-allowed;text-decoration:line-through}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px 24px}
-.empty{grid-column:1/-1;text-align:center;padding:40px;border:4px dashed #000;font-family:var(--hf);font-size:28px;letter-spacing:3px;background:#fff}
-.win{position:relative;background:#fff;border:4px solid #000;box-shadow:7px 7px 0 #000;transition:.15s;animation:pop .4s backwards}
-.win:nth-child(odd){transform:rotate(-.7deg)}.win:nth-child(even){transform:rotate(.6deg)}
-.win:hover{transform:translate(-3px,-3px) rotate(0);box-shadow:11px 11px 0 #000}
-@keyframes pop{from{opacity:0;transform:scale(.5) rotate(-6deg)}}
-.win .bar{background:#000;color:#fff;font-family:var(--hf);font-size:13px;letter-spacing:1px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:1fr;gap:24px}
+.empty{text-align:center;padding:30px 10px;border:4px dashed #000;font-family:var(--hf);font-size:20px;letter-spacing:2px;background:#fff}
+.win{position:relative;background:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;animation:pop .4s backwards}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-5deg)}}
+.win .bar{background:#000;color:#fff;font-family:var(--hf);font-size:12px;letter-spacing:1px;padding:4px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .win .bar .p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win .bar button{background:var(--c);color:#000;border:2px solid #fff;width:22px;height:22px;cursor:pointer;font-weight:900}
 .win .in{display:flex;gap:12px;padding:12px;cursor:pointer;align-items:center;background-image:radial-gradient(#0001 1.2px,transparent 1.7px);background-size:8px 8px}
-.win .ph{width:78px;height:78px;flex:none;background:#ddd center/cover no-repeat;border:4px solid #000;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;box-shadow:3px 3px 0 var(--c)}
+.win .ph{width:72px;height:72px;flex:none;background:#ddd center/cover no-repeat;border:4px solid #000;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative;box-shadow:3px 3px 0 var(--c)}
 .win .ph::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#0004 1px,transparent 1.5px);background-size:5px 5px}
 .win .meta{min-width:0}
-.win .nm{font-family:var(--hf);font-size:21px;letter-spacing:.5px;line-height:1.15;word-break:break-word}
-.badge{display:inline-block;margin:6px 6px 0 0;background:var(--c);border:2px solid #000;font-weight:700;font-size:11px;padding:2px 8px;transform:skew(-8deg)}
-.badge.bad{background:var(--red);color:#fff}
-.badge.warn{background:#ff9f1c}
-.rt{font-size:14px;margin-top:6px;font-weight:700;color:#e08a00;text-shadow:1px 1px 0 #000}
+.win .nm{font-family:var(--hf);font-size:19px;letter-spacing:.5px;line-height:1.15;word-break:break-word}
+.badge{display:inline-block;margin:6px 5px 0 0;background:var(--c);border:2px solid #000;font-weight:700;font-size:10.5px;padding:2px 7px;transform:skew(-8deg)}
+.badge.bad{background:var(--red);color:#fff}.badge.warn{background:#ff9f1c}
+.rt{font-size:13px;margin-top:6px;font-weight:700;color:#e08a00;text-shadow:1px 1px 0 #000}
 .rt i{color:#555;font-style:normal;text-shadow:none;font-weight:400}
 .btns{display:flex;gap:8px;padding:0 12px 12px}
-.act{flex:1;text-align:center;font-family:var(--hf);letter-spacing:1px;font-size:14px;text-transform:uppercase;background:var(--c);color:#000;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:8px 4px;cursor:pointer;text-decoration:none;transition:.1s}
-.act:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}
+.act{flex:1;text-align:center;font-family:var(--hf);letter-spacing:1px;font-size:13px;text-transform:uppercase;background:var(--c);color:#000;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:8px 4px;cursor:pointer;text-decoration:none}
 .act:active{transform:translate(3px,3px);box-shadow:0 0 0 #000}
 .act.ghost{background:#fff}
 .act:disabled{background:#999;text-decoration:line-through;cursor:not-allowed}
-.win.lv2{border-color:var(--red);box-shadow:7px 7px 0 var(--red)}
-.win.lv2::after{content:"SCAM!";position:absolute;right:-8px;top:34px;font-family:var(--hf);font-size:30px;color:var(--red);-webkit-text-stroke:2px #000;paint-order:stroke fill;border:4px solid var(--red);background:#fff;padding:0 8px;transform:rotate(12deg);z-index:3}
-.win.lv1{border-color:#ff9f1c;box-shadow:7px 7px 0 #ff9f1c}
+.by{border-top:3px solid #000;background:var(--c);padding:6px 12px;font-family:var(--hf);letter-spacing:1px;font-size:14px;word-break:break-word}
+.win.lv2{border-color:var(--red);box-shadow:6px 6px 0 var(--red)}
+.win.lv2::after{content:"SCAM!";position:absolute;right:-6px;top:34px;font-family:var(--hf);font-size:24px;color:var(--red);-webkit-text-stroke:2px #000;paint-order:stroke fill;border:3px solid var(--red);background:#fff;padding:0 8px;transform:rotate(12deg);z-index:3}
+.win.lv1{border-color:#ff9f1c;box-shadow:6px 6px 0 #ff9f1c}
 
-.ov{position:fixed;inset:0;background:#000c;display:none;align-items:flex-start;justify-content:center;z-index:300;padding:16px;overflow:auto;background-image:radial-gradient(#fff2 1.5px,transparent 2px);background-size:10px 10px}
+/* ===== TAB BAR (bisa digeser, 8 menu) ===== */
+.tabbar{flex:none;position:relative;z-index:5;display:flex;overflow-x:auto;scroll-snap-type:x proximity;background:#fff;border-top:5px solid #000;padding:14px 4px calc(6px + env(safe-area-inset-bottom));gap:2px;
+ background-image:repeating-conic-gradient(from 0deg at 50% -60%,#0000 0 3deg,#0001 3deg 4deg);-webkit-overflow-scrolling:touch}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{flex:0 0 22%;scroll-snap-align:center;background:none;border:none;font-family:var(--hf);font-size:9.5px;letter-spacing:.4px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:#666;line-height:1.05;text-align:center;padding:2px 0}
+.tab i{font-style:normal;font-size:17px;width:46px;height:34px;display:flex;align-items:center;justify-content:center;border:3px solid transparent;border-radius:10px;transition:.18s;color:#000}
+.tab.active{color:#000}
+.tab.active i{background:var(--tc);border-color:#000;box-shadow:3px 3px 0 #000;transform:translateY(-7px) rotate(-5deg)}
+.tab[data-tab=home]{--tc:var(--blu)}.tab[data-tab=script]{--tc:var(--yel)}.tab[data-tab=akun]{--tc:var(--red)}
+.tab[data-tab=jasa]{--tc:var(--grn)}.tab[data-tab=delta]{--tc:#8fe0ff}.tab[data-tab=foto]{--tc:var(--mag)}
+.tab[data-tab=skip]{--tc:var(--lime)}.tab[data-tab=support]{--tc:var(--org)}
+
+/* ===== SUPPORT ===== */
+.embed{border:4px solid #000;background:#fff;box-shadow:4px 4px 0 #000;overflow:hidden;margin-bottom:14px;background-image:radial-gradient(#0002 1.2px,transparent 1.7px);background-size:8px 8px}
+.embed.qr{height:340px}
+.embed.top{height:460px}
+.embed iframe{width:100%;height:100%;border:0;display:block;background:transparent}
+.btn.donate{display:block;width:100%;font-size:24px;padding:16px;margin-top:10px;background:var(--org);letter-spacing:3px}
+
+/* ===== MODAL (bottom sheet) ===== */
+.ov{position:absolute;inset:0;background:#000c;display:none;align-items:flex-end;justify-content:center;z-index:500;background-image:radial-gradient(#fff2 1.5px,transparent 2px);background-size:10px 10px}
 .ov.show{display:flex}
-.modal{background:#fff;border:6px solid #000;box-shadow:10px 10px 0 var(--c);padding:22px;width:560px;max-width:100%;margin:auto}
-.modal h3{display:inline-block;font-family:var(--hf);font-size:24px;letter-spacing:1px;background:var(--c);border:4px solid #000;padding:3px 14px;transform:skew(-6deg);text-transform:uppercase;margin-bottom:6px}
-.modal label{display:block;font-weight:700;margin:12px 0 5px;font-size:13px;text-transform:uppercase}
-.modal input,.modal select,.modal textarea{width:100%}
-.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.hd{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-.hd .ph{width:86px;height:86px;flex:none;border:4px solid #000;background:#ddd center/cover;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:4px 4px 0 var(--c)}
-.alert{border:4px solid #000;background:var(--red);color:#fff;padding:10px;font-family:var(--hf);letter-spacing:1px;margin:12px 0;box-shadow:4px 4px 0 #000;transform:rotate(-1deg)}
+.modal{background:#fff;border:5px solid #000;border-bottom:none;border-radius:26px 26px 0 0;box-shadow:0 -6px 0 var(--c);padding:18px 16px 26px;width:100%;max-height:92%;overflow-y:auto;animation:sheet .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes sheet{from{transform:translateY(100%)}}
+.modal::before{content:"";display:block;width:54px;height:6px;border-radius:3px;background:#000;margin:0 auto 12px}
+.modal h3{display:inline-block;font-family:var(--hf);font-size:20px;letter-spacing:1px;background:var(--c);border:3px solid #000;padding:2px 12px;transform:skew(-6deg);text-transform:uppercase;margin-bottom:6px;max-width:100%;word-break:break-word}
+.modal label,.fform label{display:block;font-weight:700;margin:11px 0 4px;font-size:12px;text-transform:uppercase}
+.modal .hint{font-size:11px;opacity:.75;margin-top:4px}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.hd .ph{width:78px;height:78px;flex:none;border:4px solid #000;background:#ddd center/cover;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:3px 3px 0 var(--c)}
+.alert{border:4px solid #000;background:var(--red);color:#fff;padding:9px;font-family:var(--hf);letter-spacing:1px;margin:10px 0;box-shadow:4px 4px 0 #000;font-size:14px}
 .alert.w{background:#ff9f1c;color:#000}
 .alert .no{font-family:"Comic Sans MS",Arial,sans-serif;font-weight:700;letter-spacing:0;margin-top:6px}
-.notice{border:3px dashed #000;background:#fff3a0;padding:9px;font-size:12px;margin:12px 0}
-.sc{border:3px solid #000;padding:10px;margin-top:12px;background:#f6f6f6;box-shadow:4px 4px 0 #000}
+.notice{border:3px dashed #000;background:#fff3a0;padding:8px;font-size:12px;margin:10px 0}
+.sc{border:3px solid #000;padding:9px;margin-top:10px;background:#f6f6f6;box-shadow:3px 3px 0 #000}
 .sc b{display:block;font-family:var(--hf);letter-spacing:1px}
-.sc .lk{font-family:Consolas,monospace;font-size:12px;word-break:break-all;background:#fff;border:2px solid #000;padding:6px;margin:8px 0}
+.sc .lk{font-family:Consolas,monospace;font-size:11.5px;word-break:break-all;background:#fff;border:2px solid #000;padding:6px;margin:8px 0}
 .ent{border:3px dashed #000;padding:8px;margin-top:10px}
 .ent input{margin-bottom:8px}
-.sec{margin-top:22px;font-family:var(--hf);font-size:18px;letter-spacing:2px;text-transform:uppercase;border-bottom:5px solid #000}
-.rv{position:relative;border:3px solid #000;border-radius:16px;padding:10px 12px;margin-top:14px;background:#fff;box-shadow:3px 3px 0 #000}
+.sec{margin-top:18px;font-family:var(--hf);font-size:16px;letter-spacing:2px;text-transform:uppercase;border-bottom:4px solid #000}
+.rv{border:3px solid #000;border-radius:14px;padding:9px 11px;margin-top:12px;background:#fff;box-shadow:3px 3px 0 #000;font-size:13px}
 .rv.sc2{background:#ffd5d5;border-color:var(--red)}
-.rv .top{display:flex;justify-content:space-between;gap:8px;font-size:12px;flex-wrap:wrap}
+.rv .top{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;flex-wrap:wrap}
 .rv .st{color:#e08a00;font-weight:900}
 .rv .fl{color:var(--red);font-weight:900;font-size:12px;margin-top:4px}
-.starin span{font-size:34px;cursor:pointer;color:#ccc;-webkit-text-stroke:1.5px #000;user-select:none}
+.starin span{font-size:32px;cursor:pointer;color:#ccc;-webkit-text-stroke:1.5px #000;user-select:none}
 .starin span.on{color:var(--yel)}
+.evl{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ev{position:relative;width:78px;height:78px;border:3px solid #000;overflow:hidden;background:#000;box-shadow:3px 3px 0 #000}
+.ev img,.ev video{width:100%;height:100%;object-fit:cover;display:block}
+.ev button{position:absolute;top:0;right:0;width:22px;height:22px;border:2px solid #000;background:var(--red);color:#fff;font-weight:900;cursor:pointer;line-height:1}
+.ev b{position:absolute;left:2px;bottom:2px;background:#000;color:#fff;font-size:9px;padding:0 4px}
+
+/* ===== FOTO + SKIP ===== */
+.fform{background:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:14px;margin-bottom:24px}
+.fform textarea{min-height:96px;resize:vertical}
+.fimg{position:relative;margin:12px 12px 10px;border:4px solid #000;overflow:hidden;background:#ddd}
+.fimg::before{content:"Membuat foto...";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--hf);letter-spacing:1px;z-index:1;
+ background:linear-gradient(110deg,#ddd 30%,#fff 50%,#ddd 70%);background-size:250% 100%;animation:skel 1s linear infinite}
+.fimg.done::before{display:none}
+.fimg.err::before{content:"Gagal memuat. Tekan Ulang.";animation:none;background:#ffd5d5;color:#c00;text-align:center;padding:8px}
+.fimg img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.fimg img.ok{opacity:1}
+@keyframes skel{to{background-position:-150% 0}}
+.fcap{padding:0 12px 10px;font-size:12.5px;line-height:1.4}
+.ftime{font-size:11px;opacity:.7}
+
+.ld{border:4px solid #000;background:#fff;box-shadow:6px 6px 0 #000;padding:18px 14px;text-align:center;margin-top:6px;background-image:radial-gradient(#0001 1.2px,transparent 1.7px);background-size:8px 8px}
+.spin{width:58px;height:58px;margin:4px auto 12px;border:7px solid #000;border-top-color:var(--lime);border-right-color:var(--yel);border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ld h4{font-family:var(--hf);font-size:20px;letter-spacing:1px;text-transform:uppercase}
+.ld .sub{font-size:12px;margin-top:4px;opacity:.8}
+.pbar{height:20px;border:3px solid #000;background:#fff;margin:14px 0 12px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--lime) repeating-linear-gradient(-45deg,rgba(0,0,0,.14) 0 8px,transparent 8px 16px);transition:width .45s}
+.stp{display:flex;align-items:center;gap:8px;text-align:left;font-size:13px;font-weight:700;padding:4px 0;opacity:.45}
+.stp b{display:inline-flex;width:20px;height:20px;border:3px solid #000;align-items:center;justify-content:center;font-size:12px;background:#fff}
+.stp.on{opacity:1}.stp.on b{background:var(--yel)}
+.stp.done{opacity:1}.stp.done b{background:var(--lime)}
+.res{border:4px solid #000;background:#f6fff0;box-shadow:4px 4px 0 #000;padding:12px;margin-top:14px;font-size:13px;line-height:1.5;animation:pop .4s backwards}
+.res .u{font-family:Consolas,monospace;font-size:12px;word-break:break-all;background:#fff;border:2px solid #000;padding:8px;margin:8px 0}
+.res.bad{background:#ffe9e9}
+.rh{font-family:var(--hf);letter-spacing:2px;text-transform:uppercase;margin-top:16px;font-size:16px;border-bottom:4px solid #000}
+.hist{margin-top:16px}
+.hist .h{border:3px solid #000;background:#fff;box-shadow:3px 3px 0 #000;padding:8px 10px;margin-top:10px;font-size:11.5px;word-break:break-all}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div class="phone" id="phone">
 
-<div id="intro">
-  <div class="rays"></div>
-  <div class="burst b2" id="b2"></div>
-  <div class="burst" id="b1"></div>
-  <div class="ttl"><span>Y</span><span>S</span><span>U</span><span>F</span><span>W</span><span>E</span><span>B</span></div>
-  <div class="sfx s1">ドーン!!</div>
-  <div class="sfx s2">ゴゴゴ</div>
-  <div class="bubble">WELCOME TO YSUFWEB!</div>
-  <div class="skip">tap untuk lanjut ▶</div>
-</div>
+  <div id="intro">
+    <div class="rays"></div>
+    <div class="burst b2" id="b2"></div>
+    <div class="burst" id="b1"></div>
+    <div class="ttl"><span>Y</span><span>S</span><span>U</span><span>F</span><span>W</span><span>E</span><span>B</span></div>
+    <div class="sfx s1">ドーン!!</div>
+    <div class="sfx s2">ゴゴゴ</div>
+    <div class="bubble">WELCOME TO YSUFWEB!</div>
+    <div class="skip">tap untuk lanjut ▶</div>
+  </div>
 
-<div id="app">
-<header>
-  <div class="logo">YsufWeb</div>
-  <button class="dash active" data-tab="dasbor">Dasbor</button>
-  <nav>
-    <button data-tab="akun">Akun Roblox</button>
-    <button data-tab="jasa">Jasa Uncopylocked</button>
-    <button data-tab="script">Script Free</button>
-    <button data-tab="delta">Apk Delta Executor</button>
+  <div class="appbar" id="appbar">
+    <div class="brand">YsufWeb</div>
+    <button class="lapor" onclick="openReport()">Lapor</button>
+  </div>
+
+  <div class="screen" id="screen">
+
+    <!-- HOME -->
+    <div class="page t-home active" id="p-home">
+      <div class="banner" data-sfx="ワクワク"><h2>Home</h2></div>
+      <div class="stats" id="stats"></div>
+
+      <div class="panel bub">
+        <h3>Tentang YsufWeb</h3>
+        <p>YsufWeb adalah web komunitas Roblox yang menyatukan semua layanan dalam satu aplikasi. Geser menu bawah untuk melihat semuanya:</p>
+        <ul>
+          <li><b>Script Free</b>: script gratis yang dishare pengguna, lengkap dengan info pakai key atau tidak.</li>
+          <li><b>Akun Roblox</b>: etalase akun yang dijual penjual. Beli langsung ke WhatsApp penjual.</li>
+          <li><b>Jasa Uncopylocked</b>: jasa pengaturan file game milik sendiri atau yang berizin.</li>
+          <li><b>Apk Delta</b>: tautan unduhan Delta Executor untuk Android dan iOS.</li>
+          <li><b>Generate Foto</b>: buat foto sesuai yang kamu inginkan.</li>
+          <li><b>Skip URL</b>: membuka tujuan di balik link pembungkus atau redirect.</li>
+          <li><b>Support</b>: QR dan tombol donasi untuk mendukung YsufWeb.</li>
+        </ul>
+        <p style="margin-top:8px">Setiap item punya ulasan dan bintang, dan menampilkan nama penjualnya ("by : nama"). Ulasan yang berisi laporan penipuan terdeteksi otomatis. Penjual yang dilaporkan ditandai, nomor WA-nya ditampilkan supaya korban bisa menghubungi, dan penjual yang dilaporkan dua pelapor berbeda diblokir dari tombol beli.</p>
+      </div>
+
+      <div class="panel warn" id="flagPanel" style="display:none">
+        <h3>Penjual Terlapor</h3>
+        <div id="flagList"></div>
+      </div>
+
+      <div class="panel warn">
+        <h3>Peringatan</h3>
+        <ul>
+          <li><b>Jual-beli akun</b> melanggar Ketentuan Layanan Roblox. Akun bisa dibanned atau diambil kembali. Semua transaksi adalah tanggung jawab penjual dan pembeli.</li>
+          <li><b>Executor dan script</b> (termasuk Delta) melanggar aturan Roblox dan berisiko membuat akunmu dibanned. Gunakan akun cadangan, bukan akun utama.</li>
+          <li><b>Waspada file berbahaya.</b> Script dan APK dari sumber tidak resmi bisa berisi virus, stealer, atau pencuri password.</li>
+          <li><b>Jangan pernah membagikan password Roblox</b> kepada siapa pun, termasuk orang yang mengaku admin.</li>
+          <li><b>Uncopylocked:</b> hanya untuk game milikmu atau yang ada izin dari pembuatnya.</li>
+          <li><b>Deteksi scam bersifat otomatis</b> berdasarkan kata kunci pada ulasan dan bukan bukti hukum. Tetap cek sendiri sebelum bertransaksi, dan gunakan rekening bersama (rekber) bila perlu.</li>
+          <li>YsufWeb tidak berafiliasi dengan Roblox Corporation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SCRIPT FREE -->
+    <div class="page t-script" id="p-script">
+      <div class="banner" data-sfx="ピカッ"><h2>Script Free</h2></div>
+      <div class="tools"><input placeholder="Cari script..." oninput="render('script')" id="s-script">
+        <select id="f-script" onchange="render('script')"><option value="">Semua</option><option value="key">Pakai Key</option><option value="nokey">Tanpa Key</option></select>
+        <button class="btn" style="width:100%" onclick="openAdd('script')">+ Share Script</button></div>
+      <div class="grid" id="g-script"></div>
+    </div>
+
+    <!-- AKUN ROBLOX -->
+    <div class="page t-akun" id="p-akun">
+      <div class="banner" data-sfx="ドン!"><h2>Akun Roblox</h2></div>
+      <div class="tools"><input placeholder="Cari akun..." oninput="render('akun')" id="s-akun">
+        <button class="btn" onclick="openAdd('akun')">+ Jual Akun</button></div>
+      <div class="grid" id="g-akun"></div>
+    </div>
+
+    <!-- JASA UNCOPYLOCKED -->
+    <div class="page t-jasa" id="p-jasa">
+      <div class="banner" data-sfx="ズズズ"><h2>Jasa Uncopylocked</h2></div>
+      <div class="tools"><input placeholder="Cari jasa..." oninput="render('jasa')" id="s-jasa">
+        <button class="btn" onclick="openAdd('jasa')">+ Tambah</button></div>
+      <div class="grid" id="g-jasa"></div>
+    </div>
+
+    <!-- APK DELTA -->
+    <div class="page t-delta" id="p-delta">
+      <div class="banner" data-sfx="ゴゴゴ"><h2>Apk Delta Executor</h2></div>
+      <div class="grid" id="g-delta"></div>
+    </div>
+
+    <!-- GENERATE FOTO -->
+    <div class="page t-foto" id="p-foto">
+      <div class="banner" data-sfx="パシャ"><h2>Generate Foto</h2></div>
+      <div class="fform">
+        <label style="margin-top:0">Foto yang kamu inginkan</label>
+        <input id="f-want" placeholder="Contoh: kucing oren" maxlength="80" onkeydown="if(event.key=='Enter')genFoto()">
+        <div class="row"><button class="btn" style="flex:1;--c:var(--mag)" onclick="genFoto()">Buat Foto</button><button class="btn gray" onclick="clearFoto()">Hapus</button></div>
+        <div class="notice">Tulis singkat dan jelas apa yang ingin kamu lihat. Teks yang kamu tulis dikirim ke layanan pembuat gambar (DeepAI, dengan cadangan Pollinations). Jangan membuat konten dewasa, kekerasan ekstrem, atau meniru orang nyata.</div>
+      </div>
+      <div class="grid" id="g-foto"></div>
+    </div>
+
+    <!-- SKIP URL -->
+    <div class="page t-skip" id="p-skip">
+      <div class="banner" data-sfx="スキップ"><h2>Skip URL</h2></div>
+      <div class="fform" id="k-form">
+        <label style="margin-top:0">Masukkan URL (satu per baris, maks. 10)</label>
+        <textarea id="k-url" placeholder="https://..."></textarea>
+        <div class="row"><button class="btn" style="flex:1;--c:var(--lime)" onclick="skipUrl()">Bypass sekarang →</button><button class="btn gray" onclick="pasteUrl()">Tempel</button></div>
+        <div class="notice">Skip URL membaca tujuan yang tersimpan di dalam URL (parameter, base64, redirect). Gerbang iklan seperti Linkvertise atau Lootlabs menyimpan tujuannya di server mereka, jadi hanya bisa dilewati lewat layanan bypass yang diatur di <b>BYPASS_API</b>. Melewati gerbang iklan dapat melanggar aturan layanan itu dan mengurangi pendapatan pembuat link. Periksa domain tujuan sebelum membuka.</div>
+      </div>
+      <div id="k-load" style="display:none"></div>
+      <div id="k-res"></div>
+      <div class="hist" id="k-hist"></div>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="page t-support" id="p-support">
+      <div class="banner" data-sfx="ありがとう"><h2>Support</h2></div>
+      <div class="panel">
+        <h3>QR Donate</h3>
+        <div class="embed qr"><iframe id="if-qr" title="QR Donate" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div>
+        <a class="btn sm" id="a-qr" target="_blank" rel="noopener noreferrer">Buka QR</a>
+      </div>
+      <div class="panel">
+        <h3>Top Donate</h3>
+        <div class="embed top"><iframe id="if-top" title="Top Donate" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div>
+        <a class="btn sm" id="a-top" target="_blank" rel="noopener noreferrer">Buka Top Donate</a>
+      </div>
+      <div class="panel">
+        <h3>Donate</h3>
+        <p>Suka dengan YsufWeb? Dukung lewat tombol di bawah.</p>
+        <a class="btn donate" id="a-don" target="_blank" rel="noopener noreferrer">Donate</a>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-tab="home"><i>⌂</i>Home</button>
+    <button class="tab" data-tab="script"><i>&lt;/&gt;</i>Script Free</button>
+    <button class="tab" data-tab="akun"><i>☺</i>Akun Roblox</button>
+    <button class="tab" data-tab="jasa"><i>✎</i>Jasa Uncopylocked</button>
+    <button class="tab" data-tab="delta"><i>⬇</i>Apk Delta</button>
+    <button class="tab" data-tab="foto"><i>✦</i>Generate Foto</button>
+    <button class="tab" data-tab="skip"><i>➜</i>Skip URL</button>
+    <button class="tab" data-tab="support"><i>★</i>Support</button>
   </nav>
-</header>
-<main>
-  <section id="dasbor" class="t-dasbor active">
-    <div class="banner" data-sfx="ワクワク"><h2>Dasbor</h2></div>
-    <div class="stats" id="stats"></div>
 
-    <div class="panel bub">
-      <h3>Tentang YsufWeb</h3>
-      <p>YsufWeb adalah web komunitas Roblox yang menyatukan beberapa layanan dalam satu tempat:</p>
-      <ul>
-        <li><b>Akun Roblox</b>: etalase akun yang dijual oleh penjual. Pembelian langsung ke WhatsApp penjual.</li>
-        <li><b>Jasa Uncopylocked</b>: jasa pengaturan file game milik sendiri atau yang berizin.</li>
-        <li><b>Script Free</b>: kumpulan script gratis yang dishare pengguna, lengkap dengan info pakai key atau tidak.</li>
-        <li><b>Apk Delta Executor</b>: tautan unduhan Delta untuk Android dan iOS.</li>
-      </ul>
-      <p style="margin-top:10px">Setiap item punya ulasan dan bintang. Ulasan yang berisi laporan penipuan terdeteksi otomatis. Penjual yang dilaporkan akan ditandai, nomor WA-nya ditampilkan supaya korban bisa menghubungi, dan penjual yang dilaporkan dua pelapor berbeda diblokir dari tombol beli.</p>
-      <div class="row"><button class="btn red" onclick="openReport()">Lapor ke Admin</button><a class="btn gray" target="_blank" rel="noopener noreferrer" href="https://wa.me/6287793951062">Chat Admin</a></div>
-    </div>
-
-    <div class="panel warn" id="flagPanel" style="display:none">
-      <h3>Penjual Terlapor</h3>
-      <div id="flagList"></div>
-    </div>
-
-    <div class="panel warn">
-      <h3>Peringatan</h3>
-      <ul>
-        <li><b>Jual-beli akun</b> melanggar Ketentuan Layanan Roblox. Akun bisa dibanned atau diambil kembali. Semua transaksi adalah tanggung jawab penjual dan pembeli.</li>
-        <li><b>Executor dan script</b> (termasuk Delta) melanggar aturan Roblox dan berisiko membuat akunmu dibanned. Gunakan akun cadangan, bukan akun utama.</li>
-        <li><b>Waspada file berbahaya.</b> Script dan APK dari sumber tidak resmi bisa berisi virus, stealer, atau pencuri password.</li>
-        <li><b>Jangan pernah membagikan password Roblox</b> kepada siapa pun, termasuk orang yang mengaku admin.</li>
-        <li><b>Uncopylocked:</b> hanya untuk game milikmu atau yang ada izin dari pembuatnya.</li>
-        <li><b>Deteksi scam bersifat otomatis</b> berdasarkan kata kunci pada ulasan dan bukan bukti hukum. Tetap cek sendiri sebelum bertransaksi, dan gunakan rekening bersama (rekber) bila perlu.</li>
-        <li>YsufWeb tidak berafiliasi dengan Roblox Corporation.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="akun" class="t-akun">
-    <div class="banner" data-sfx="ドン!"><h2>Akun Roblox</h2></div>
-    <div class="tools"><input placeholder="search..." oninput="render('akun')" id="s-akun"><button class="btn" onclick="openAdd('akun')">+ Jual Akun</button></div>
-    <div class="grid" id="g-akun"></div>
-  </section>
-  <section id="jasa" class="t-jasa">
-    <div class="banner" data-sfx="ズズズ"><h2>Jasa Uncopylocked</h2></div>
-    <div class="tools"><input placeholder="search..." oninput="render('jasa')" id="s-jasa"><button class="btn" onclick="openAdd('jasa')">+ Tambah</button></div>
-    <div class="grid" id="g-jasa"></div>
-  </section>
-  <section id="script" class="t-script">
-    <div class="banner" data-sfx="ピカッ"><h2>Script Free</h2></div>
-    <div class="tools"><input placeholder="search..." oninput="render('script')" id="s-script">
-      <select id="f-script" onchange="render('script')"><option value="">Semua</option><option value="key">Pakai Key</option><option value="nokey">Tanpa Key</option></select>
-      <button class="btn" onclick="openAdd('script')">+ Share Script</button></div>
-    <div class="grid" id="g-script"></div>
-  </section>
-  <section id="delta" class="t-delta">
-    <div class="banner" data-sfx="ゴゴゴ"><h2>Apk Delta Executor</h2></div>
-    <div class="grid" id="g-delta"></div>
-  </section>
-</main>
+  <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
 </div>
-
-<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
 
 <script>
 /* ====== KONFIGURASI ====== */
 const OWNER_WA="6287793951062";                 // wa.me/6287793951062 (admin)
 const DELTA_ANDROID="https://delta.filenetwork.vip/android.html";
 const DELTA_IOS="https://delta.bz/#";
+const SOCIA_QR="https://overlay.sociabuzz.com/overlay/qrcode/9927370949";
+const SOCIA_TOP="https://sociabuzz.com/pro/tribe/topleaderboard/v2/9927370949";
+const SOCIA_DONATE="https://sociabuzz.com/k41_dev/tribe";
+/* API key pembuat gambar (dipakai sebagai DeepAI: header "api-key").
+   PERINGATAN: key di HTML publik bisa dilihat siapa pun lewat "view source". */
+const IMG_API_KEY="8dbf8767-6e5a-4180-8fef-ad41de87a814";
+/* Opsional: URL layanan bypass milikmu untuk Skip URL. Pakai {url} sebagai tempat link. */
+const BYPASS_API="";
 
 const LABEL={akun:"Jual Akun Roblox",jasa:"Jasa Uncopylocked",script:"Share Script",delta:"Delta"};
 let DB=JSON.parse(localStorage.getItem("yuweb2")||'{"akun":[],"jasa":[],"script":[],"delta":[]}');
@@ -260,8 +391,16 @@ if(!DB.delta||DB.delta.length!=2)DB.delta=[{nama:"Delta Executor Android",icon:"
 const save=()=>localStorage.setItem("yuweb2",JSON.stringify(DB));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u)?u:"";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const normWA=n=>{n=String(n).replace(/\D/g,"");if(n.startsWith("0"))n="62"+n.slice(1);else if(n.startsWith("8"))n="62"+n;return n};
 const validWA=n=>/^62\d{9,13}$/.test(n);
+
+/* ====== SUPPORT ====== */
+document.getElementById("if-qr").src=SOCIA_QR;
+document.getElementById("if-top").src=SOCIA_TOP;
+document.getElementById("a-qr").href=SOCIA_QR;
+document.getElementById("a-top").href=SOCIA_TOP;
+document.getElementById("a-don").href=SOCIA_DONATE;
 
 /* ====== DETEKSI SCAM ====== */
 const BAD=["scam","penipu","penipuan","menipu","nipu","tipu","ditipu","kena tipu","bohong","kabur","fraud","palsu","fake","tidak dikirim","gak dikirim","ga dikirim","belum dikirim","uang hilang","akun ditarik","diambil balik","dihack","di hack","kena hack","virus","malware","stealer","logger","phishing","rat "];
@@ -292,44 +431,46 @@ function status(t,x){
 }
 const stars=a=>"★".repeat(Math.round(a))+"☆".repeat(5-Math.round(a));
 const rating=x=>x.rev.length?`${stars(avg(x))} ${avg(x).toFixed(1)} <i>(${x.rev.length})</i>`:`<i>☆☆☆☆☆ belum ada ulasan</i>`;
-const waLink=(t,x)=>`https://wa.me/${x.wa}?text=${encodeURIComponent((t=="akun"?"Halo, saya mau BELI akun: ":"Halo, saya mau PESAN jasa: ")+x.nama+(x.harga?" ("+x.harga+")":""))}`;
+const waLink=(t,x)=>`https://wa.me/${x.wa}?text=${encodeURIComponent((t=="akun"?"Halo, saya mau BELI akun: ":"Halo, saya mau PESAN jasa: ")+x.nama+(x.by?" (by : "+x.by+")":"")+(x.harga?" ("+x.harga+")":""))}`;
 
-/* ====== TAB ====== */
+/* ====== NAVIGASI APP (semua menu di tab bawah) ====== */
 function showTab(id){
-  document.querySelectorAll("nav button,.dash,section").forEach(e=>e.classList.remove("active"));
-  const b=document.querySelector(`[data-tab=${id}]`);if(b)b.classList.add("active");
-  document.getElementById(id).classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id=="p-"+id));
+  document.querySelectorAll(".tab").forEach(b=>{
+    const on=b.dataset.tab==id;b.classList.toggle("active",on);
+    if(on)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  });
+  document.getElementById("screen").scrollTo({top:0});
 }
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
-/* ====== DASBOR ====== */
+/* ====== HOME ====== */
 function flagged(){
   const seen={};
   ["akun","jasa"].forEach(k=>DB[k].forEach(x=>{const st=status(k,x);
-    if(st.lv&&x.wa&&(!seen[x.wa]||st.lv>seen[x.wa].lv))seen[x.wa]={wa:x.wa,nama:x.nama,lv:st.lv,msg:st.msg,k}}));
+    if(st.lv&&x.wa&&(!seen[x.wa]||st.lv>seen[x.wa].lv))seen[x.wa]={wa:x.wa,nama:x.nama,by:x.by,lv:st.lv,msg:st.msg,k}}));
   return Object.values(seen);
 }
 function renderDash(){
   const all=["akun","jasa","script","delta"];
   const rev=all.reduce((a,k)=>a+DB[k].reduce((s,x)=>s+x.rev.length,0),0);
   const sc=all.reduce((a,k)=>a+DB[k].filter(x=>status(k,x).lv==2).length,0);
-  const T=[["akun",DB.akun.length,"Akun Roblox",1],["jasa",DB.jasa.length,"Jasa",1],["script",DB.script.length,"Script",1],["delta",2,"Apk Delta",1],["",rev,"Ulasan",0],["",sc,"Terdeteksi Scam",0]];
-  document.getElementById("stats").innerHTML=T.map(([k,n,l,g])=>`<div class="stat ${g?"go":""}" ${g?`onclick="showTab('${k}')"`:""}><b>${n}</b><span>${l}</span></div>`).join("");
+  const T=[["akun",DB.akun.length,"Akun",1],["jasa",DB.jasa.length,"Jasa",1],["script",DB.script.length,"Script",1],["foto",FOTO.length,"Foto",1],["",rev,"Ulasan",0],["",sc,"Scam",0]];
+  document.getElementById("stats").innerHTML=T.map(([k,n,l,g],i)=>`<div class="stat ${g?"go":""}" style="animation-delay:${i*.06}s" ${g?`onclick="showTab('${k}')"`:""}><b>${n}</b><span>${l}</span></div>`).join("");
   const fl=flagged();
   document.getElementById("flagPanel").style.display=fl.length?"block":"none";
-  document.getElementById("flagList").innerHTML=fl.map(f=>`<div class="fl-row"><div><b>${esc(f.nama)}</b><br>+${f.wa} · ${esc(f.msg)}</div>
+  document.getElementById("flagList").innerHTML=fl.map(f=>`<div class="fl-row"><div><b>${esc(f.nama)}</b>${f.by?`<br>by : ${esc(f.by)}`:""}<br>+${f.wa}<br>${esc(f.msg)}</div>
    <div><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${f.wa}?text=${encodeURIComponent("Halo, saya melihat laporan tentang kamu di YsufWeb.")}">Chat penjual</a>
-   <button class="btn sm red" onclick="openReport('${f.k}',${DB[f.k].findIndex(y=>y.wa==f.wa)})">Lapor admin</button></div></div>`).join("");
+   <button class="btn sm red" onclick="openReport('${f.k}',${DB[f.k].findIndex(y=>y.wa==f.wa)})">Lapor</button></div></div>`).join("");
 }
 
 /* ====== RENDER KARTU ====== */
 function render(t){
   const q=(document.getElementById("s-"+t)||{value:""}).value.toLowerCase();
   const f=t=="script"?document.getElementById("f-script").value:"";
-  const l=DB[t].map((x,i)=>({x,i,st:status(t,x)})).filter(o=>o.x.nama.toLowerCase().includes(q)&&(!f||o.x.key==f));
+  const l=DB[t].map((x,i)=>({x,i,st:status(t,x)})).filter(o=>(o.x.nama+" "+(o.x.by||"")).toLowerCase().includes(q)&&(!f||o.x.key==f));
   if(t!="delta")l.sort((a,b)=>a.st.lv-b.st.lv);
-  document.getElementById("g-"+t).innerHTML=l.length?l.map(({x,i,st})=>{
+  document.getElementById("g-"+t).innerHTML=l.length?l.map(({x,i,st},n)=>{
     const ph=x.foto?`style="background-image:url('${x.foto}')"`:"";
     const sub=t=="script"?`<span class="badge">${x.key=="key"?"🔑 KEY":"✅ NO KEY"}</span><span class="badge">${x.list.length} script</span>`
       :t=="delta"?`<span class="badge">${i==0?"ANDROID":"iOS"}</span>`
@@ -339,13 +480,14 @@ function render(t){
     else if(t=="delta")main=`<button class="act" onclick="dl(${i})">Download</button>`;
     else if(st.lv==2)main=`<button class="act" disabled>Diblokir</button>`;
     else main=`<button class="act" onclick="go('${t}',${i})">${t=="akun"?"Beli":"Pesan"}</button>`;
-    return `<div class="win lv${st.lv}">
-     <div class="bar"><span class="p">#${esc(x.nama).slice(0,22)}</span>${t!="delta"?`<button onclick="del('${t}',${i})">x</button>`:""}</div>
+    return `<div class="win lv${st.lv}" style="animation-delay:${Math.min(n,10)*.06}s">
+     <div class="bar"><span class="p">#${esc(x.nama).slice(0,24)}</span>${t!="delta"?`<button onclick="del('${t}',${i})">x</button>`:""}</div>
      <div class="in" onclick="openDetail('${t}',${i})">
       <div class="ph" ${ph}>${x.foto?"":(x.icon||"📜")}</div>
       <div class="meta"><div class="nm">${esc(x.nama)}</div><div>${sub}${st.lv?`<span class="badge ${st.lv==2?"bad":"warn"}">⚠ ${esc(st.msg)}</span>`:""}</div><div class="rt">${rating(x)}</div></div>
      </div>
-     <div class="btns"><button class="act ghost" onclick="openDetail('${t}',${i})">Ulasan</button>${main}</div></div>`}).join("")
+     <div class="btns"><button class="act ghost" onclick="openReviews('${t}',${i})">Ulasan</button>${main}</div>
+     ${x.by?`<div class="by">by : ${esc(x.by)}</div>`:""}</div>`}).join("")
    :`<div class="empty">— KOSONG —</div>`;
   renderDash();
 }
@@ -362,19 +504,21 @@ function dl(i){
   window.open(u,"_blank","noopener");
 }
 
-/* ====== MODAL ====== */
+/* ====== MODAL (bottom sheet) ====== */
 const ov=document.getElementById("ov"),modal=document.getElementById("modal");
-function show(t,html){modal.className="modal t-"+t;modal.innerHTML=html;ov.classList.add("show")}
-function closeM(){ov.classList.remove("show")}
+function show(t,html){modal.className="modal t-"+t;modal.innerHTML=html;modal.scrollTop=0;ov.classList.add("show")}
+function closeM(){ov.classList.remove("show");clearEv()}
 ov.onclick=e=>{if(e.target==ov)closeM()};
 
 let tmpFoto="";
 function openAdd(t){
   tmpFoto="";
   show(t,`<h3>${LABEL[t]}</h3>
-  <label>Nama</label><input id="a-nama" placeholder="Nama...">
+  <label>Nama ${t=="akun"?"akun":t=="jasa"?"jasa":"script"}</label><input id="a-nama" placeholder="Nama...">
+  <label>Nama penjual / pembagi (wajib)</label><input id="a-by" placeholder="Contoh: ysuff" maxlength="30">
+  <div class="hint">Akan tampil di bagian bawah sebagai "by : nama".</div>
   <label>Foto</label><input type="file" accept="image/*" onchange="loadFoto(this)">
-  <img id="a-pv" style="display:none;width:90px;height:90px;object-fit:cover;border:4px solid #000;margin-top:8px">
+  <img id="a-pv" style="display:none;width:84px;height:84px;object-fit:cover;border:4px solid #000;margin-top:8px">
   ${t=="script"?`
    <label>Key</label><select id="a-key"><option value="nokey">Tanpa Key</option><option value="key">Pakai Key</option></select>
    <label>Link Script</label><div id="ents"></div>
@@ -383,7 +527,7 @@ function openAdd(t){
     <label>Nomor WA Kamu (wajib)</label><input id="a-wa" inputmode="tel" placeholder="08xxxxxxxxxx">
     ${t=="akun"?`<label>Username Roblox (tidak ditampilkan)</label><input id="a-user" autocomplete="off">
     <label>Password Roblox (tidak ditampilkan)</label><input id="a-pass" type="password" autocomplete="new-password">
-    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="a-own" style="width:auto"> Saya pemilik akun ini</label>`:""}`}
+    <label style="display:flex;gap:8px;align-items:center;text-transform:none"><input type="checkbox" id="a-own" style="width:22px;height:22px;box-shadow:none"> Saya pemilik akun ini</label>`:""}`}
   <div class="row"><button class="btn" onclick="submitAdd('${t}')">Simpan</button><button class="btn gray" onclick="closeM()">Batal</button></div>`);
   if(t=="script")addEnt();
 }
@@ -408,8 +552,10 @@ async function hash(s){
 }
 async function submitAdd(t){
   const nama=document.getElementById("a-nama").value.trim();
+  const by=document.getElementById("a-by").value.trim();
   if(!nama){alert("Nama wajib diisi");return}
-  const o={nama,foto:tmpFoto,rev:[]};
+  if(!by){alert("Nama penjual wajib diisi (akan tampil sebagai 'by : nama')");return}
+  const o={nama,by,foto:tmpFoto,rev:[]};
   if(t=="script"){
     o.key=document.getElementById("a-key").value;
     o.list=[...document.querySelectorAll(".ent")].map(e=>({judul:e.querySelector(".e-t").value.trim()||"Script",link:e.querySelector(".e-l").value.trim()})).filter(x=>x.link);
@@ -432,44 +578,82 @@ async function submitAdd(t){
   if(t=="akun"&&status("akun",o).lv==2)alert("Peringatan: "+status("akun",o).msg);
 }
 
-/* ====== LAPOR ADMIN ====== */
+/* ====== LAPOR ADMIN + BUKTI FOTO/VIDEO ====== */
+let evFiles=[],evUrls=[];
+function clearEv(){evUrls.forEach(u=>URL.revokeObjectURL(u));evUrls=[];evFiles=[]}
+function evAdd(inp){
+  const MAX=60*1024*1024;
+  for(const f of inp.files){
+    if(evFiles.length>=4){alert("Maksimal 4 file bukti");break}
+    if(f.size>MAX){alert(f.name+" lebih dari 60 MB");continue}
+    evFiles.push(f);
+  }
+  inp.value="";renderEv();
+}
+function evDel(i){evFiles.splice(i,1);renderEv()}
+function renderEv(){
+  evUrls.forEach(u=>URL.revokeObjectURL(u));evUrls=[];
+  const box=document.getElementById("ev-list");if(!box)return;
+  box.innerHTML=evFiles.map((f,i)=>{
+    const u=URL.createObjectURL(f);evUrls.push(u);
+    const vid=f.type.startsWith("video");
+    return `<div class="ev">${vid?`<video src="${u}" muted playsinline preload="metadata"></video><b>VIDEO</b>`:`<img src="${u}" alt="bukti">`}<button onclick="evDel(${i})">×</button></div>`}).join("");
+}
 function openReport(t,i,pre){
+  clearEv();
   const x=(t&&DB[t]&&DB[t][i])?DB[t][i]:null,th=t||"akun";
-  const tpl=pre||("Kronologi:\n- Tanggal kejadian: \n- Yang terjadi: \n- Bukti (tempel di sini): ");
+  const tpl=pre||("Kronologi:\n- Tanggal kejadian: \n- Yang terjadi: ");
   show(th,`<h3>Lapor ke Admin</h3>
-   ${x?`<div class="notice">Target laporan: <b>${esc(x.nama)}</b>${x.wa?` (+${x.wa})`:""}</div>`:""}
+   ${x?`<div class="notice">Target laporan: <b>${esc(x.nama)}</b>${x.by?` (by : ${esc(x.by)})`:""}${x.wa?` (+${x.wa})`:""}</div>`:""}
    <label>Nama kamu</label><input id="rp-n">
    <label>Nomor WA kamu</label><input id="rp-w" inputmode="tel" placeholder="08xxxxxxxxxx">
    ${x?"":`<label>Yang dilaporkan (nama / nomor WA)</label><input id="rp-t">`}
-   <label>Isi laporan</label><textarea id="rp-d" rows="6">${esc(tpl)}</textarea>
-   <div class="row"><button class="btn sm gray" onclick="pasteClip()">📋 Tempel dari clipboard</button></div>
+   <label>Isi laporan</label><textarea id="rp-d" rows="5">${esc(tpl)}</textarea>
+   <label>Bukti foto / video (maks. 4 file)</label>
+   <input type="file" accept="image/*,video/*" multiple onchange="evAdd(this)">
+   <div class="evl" id="ev-list"></div>
+   <div class="hint">Link WhatsApp hanya bisa membawa teks. Di HP, bukti dikirim lewat menu bagikan (pilih WhatsApp lalu chat admin). Kalau menu bagikan tidak tersedia, lampirkan bukti manual di chat dengan tombol 📎.</div>
    <div class="row"><button class="btn red" onclick="sendReport('${t||""}',${i??-1})">Kirim ke WhatsApp Admin</button><button class="btn gray" onclick="closeM()">Batal</button></div>`);
 }
-async function pasteClip(){
-  try{const tx=await navigator.clipboard.readText();const d=document.getElementById("rp-d");d.value=d.value+(d.value.endsWith("\n")?"":"\n")+tx}
-  catch(e){alert("Browser tidak mengizinkan akses clipboard. Tempel manual dengan tekan lama lalu Paste.")}
-}
-function sendReport(t,i){
+async function sendReport(t,i){
   const x=(t&&DB[t]&&DB[t][i])?DB[t][i]:null;
   const n=document.getElementById("rp-n").value.trim(),w=normWA(document.getElementById("rp-w").value),d=document.getElementById("rp-d").value.trim();
   if(!n||!d){alert("Nama dan isi laporan wajib diisi");return}
   if(!validWA(w)){alert("Nomor WA kamu wajib diisi dengan benar");return}
-  const tgt=x?`${x.nama}${x.wa?" | WA penjual: +"+x.wa:""} | Kategori: ${t}${status(t,x).lv?" | Status sistem: "+status(t,x).msg:""}`:(document.getElementById("rp-t")?.value.trim()||"-");
-  const msg=`*LAPORAN YSUFWEB*\nPelapor: ${n} (+${w})\nYang dilaporkan: ${tgt}\n\n${d}`;
-  window.open(`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+  const tgt=x?`${x.nama}${x.by?" | by : "+x.by:""}${x.wa?" | WA penjual: +"+x.wa:""} | Kategori: ${t}${status(t,x).lv?" | Status sistem: "+status(t,x).msg:""}`:(document.getElementById("rp-t")?.value.trim()||"-");
+  const nImg=evFiles.filter(f=>f.type.startsWith("image")).length,nVid=evFiles.filter(f=>f.type.startsWith("video")).length;
+  const ev=evFiles.length?`\n\nBukti terlampir: ${nImg} foto, ${nVid} video`:"";
+  const msg=`*LAPORAN YSUFWEB*\nPelapor: ${n} (+${w})\nYang dilaporkan: ${tgt}\n\n${d}${ev}`;
+  const url=`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}`;
+  if(evFiles.length&&navigator.canShare&&navigator.canShare({files:evFiles})){
+    try{await navigator.share({files:evFiles,text:msg,title:"Laporan YsufWeb"});return}
+    catch(e){if(e&&e.name=="AbortError")return}
+  }
+  window.open(url,"_blank","noopener");
+  if(evFiles.length)alert("Teks laporan sudah dibuka di WhatsApp admin. Bukti foto/video tidak bisa terlampir otomatis lewat link; tekan 📎 di chat lalu pilih file buktinya.");
 }
 
-/* ====== DETAIL + ULASAN ====== */
-let rv=0;
-function setStar(n){rv=n;document.querySelectorAll(".starin span").forEach((s,i)=>s.classList.toggle("on",i<n))}
-function openDetail(t,i){
-  const x=DB[t][i],st=status(t,x);rv=0;
+/* ====== DETAIL (tanpa ulasan) ====== */
+function hdHtml(t,x){
   const ph=x.foto?`style="background-image:url('${x.foto}')"`:"";
+  return `<div class="hd"><div class="ph" ${ph}>${x.foto?"":(x.icon||"📜")}</div>
+   <div><h3>${esc(x.nama)}</h3><div class="rt">${rating(x)}</div>
+   ${t=="script"?`<span class="badge">${x.key=="key"?"🔑 KEY":"✅ NO KEY"}</span>`:(x.harga?`<span class="badge">${esc(x.harga)}</span>`:"")}
+   ${x.by?`<span class="badge">by : ${esc(x.by)}</span>`:""}</div></div>`;
+}
+function scamBoxHtml(x,st){
+  return (st.lv&&x.wa)?`<div class="alert ${st.lv==1?"w":""}">⚠ ${esc(st.msg)}
+     <div class="no">Nomor WA penjual yang dilaporkan: <b>+${x.wa}</b></div>
+     <div class="row" style="margin-top:8px"><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${x.wa}?text=${encodeURIComponent("Halo, saya melihat laporan tentang "+x.nama+" di YsufWeb.")}">Chat penjual</a></div></div>`
+    :(st.lv?`<div class="alert ${st.lv==1?"w":""}">⚠ ${esc(st.msg)}</div>`:"");
+}
+function openDetail(t,i){
+  const x=DB[t][i],st=status(t,x);
   let act="";
   if(t=="script"){
-    act=`${x.list.map((s,n)=>`<div class="sc"><b>${esc(s.judul)}</b><div class="lk">${esc(s.link)}</div>
+    act=`<div class="sec">Script (${x.list.length})</div>`+x.list.map((s,n)=>`<div class="sc"><b>${esc(s.judul)}</b><div class="lk">${esc(s.link)}</div>
      <button class="btn sm" onclick="navigator.clipboard.writeText(DB.script[${i}].list[${n}].link);this.textContent='TERSALIN'">Salin</button>
-     ${safeUrl(s.link)?`<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(s.link))}">Buka</a>`:""}</div>`).join("")}`;
+     ${safeUrl(s.link)?`<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(s.link))}">Buka</a>`:""}</div>`).join("");
   }else if(t=="delta"){
     act=`<div class="notice">Berhati-hatilah: executor melanggar aturan Roblox dan akun bisa dibanned. Jangan memasukkan password Roblox di situs mana pun dan waspadai file/aplikasi tambahan yang diminta saat download.</div>
      <div class="row"><button class="btn" onclick="dl(${i})">Download ${i==0?"Android":"iOS"}</button></div>`;
@@ -477,17 +661,18 @@ function openDetail(t,i){
     act=st.lv==2?`<div class="row"><button class="btn" disabled>Diblokir</button></div>`
       :`<div class="row"><button class="btn" onclick="go('${t}',${i})">${t=="akun"?"Beli":"Pesan"} via WA penjual</button></div>`;
   }
+  show(t,`${hdHtml(t,x)}${scamBoxHtml(x,st)}${act}
+   <div class="row"><button class="btn red" onclick="openReport('${t}',${i})">Lapor</button><button class="btn gray" onclick="closeM()">Tutup</button></div>`);
+}
+
+/* ====== ULASAN (terpisah) ====== */
+let rv=0;
+function setStar(n){rv=n;document.querySelectorAll(".starin span").forEach((s,i)=>s.classList.toggle("on",i<n))}
+function openReviews(t,i){
+  const x=DB[t][i],st=status(t,x);rv=0;
   const rl=[...x.rev].reverse().map(r=>`<div class="rv ${r.scam?"sc2":""}"><div class="top"><b>${esc(r.n)}</b><span class="st">${stars(r.s)}</span><span>${esc(r.d)}</span></div>
     <div>${esc(r.t)}</div>${r.scam?`<div class="fl">🚩 LAPORAN SCAM dari ${esc(r.n)}</div>`:""}</div>`).join("");
-  const scamBox=(st.lv&&x.wa)?`<div class="alert ${st.lv==1?"w":""}">⚠ ${esc(st.msg)}
-     <div class="no">Nomor WA penjual yang dilaporkan: <b>+${x.wa}</b></div>
-     <div class="row" style="margin-top:8px"><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${x.wa}?text=${encodeURIComponent("Halo, saya melihat laporan tentang "+x.nama+" di YsufWeb.")}">Chat penjual</a></div></div>`
-    :(st.lv?`<div class="alert ${st.lv==1?"w":""}">⚠ ${esc(st.msg)}</div>`:"");
-  show(t,`<div class="hd"><div class="ph" ${ph}>${x.foto?"":(x.icon||"📜")}</div>
-   <div><h3>${esc(x.nama)}</h3><div class="rt">${rating(x)}</div>
-   ${t=="script"?`<span class="badge">${x.key=="key"?"🔑 KEY":"✅ NO KEY"}</span>`:(x.harga?`<span class="badge">${esc(x.harga)}</span>`:"")}</div></div>
-   ${scamBox}
-   ${act}
+  show(t,`${hdHtml(t,x)}${scamBoxHtml(x,st)}
    <div class="sec">Ulasan (${x.rev.length})</div>${rl||'<div class="rv">— belum ada ulasan —</div>'}
    <div class="sec">Tulis Ulasan</div>
    <div class="starin" id="starin">${[1,2,3,4,5].map(n=>`<span onclick="setStar(${n})">★</span>`).join("")}</div>
@@ -495,7 +680,7 @@ function openDetail(t,i){
    <label>Nomor WA kamu (tidak ditampilkan)</label><input id="r-w" inputmode="tel" placeholder="08xxxxxxxxxx">
    <label>Ulasan</label><textarea id="r-t" rows="3"></textarea>
    <div class="row"><button class="btn" onclick="submitRev('${t}',${i})">Kirim</button>
-   <button class="btn red" onclick="openReport('${t}',${i})">Lapor admin</button>
+   <button class="btn red" onclick="openReport('${t}',${i})">Lapor</button>
    <button class="btn gray" onclick="closeM()">Tutup</button></div>`);
 }
 function submitRev(t,i){
@@ -510,14 +695,195 @@ function submitRev(t,i){
   try{save()}catch(e){alert("Penyimpanan penuh");return}
   ["akun","jasa","script","delta"].forEach(render);
   if(scam){
-    alert("Ulasan terdeteksi sebagai laporan scam dan tercatat atas nama pelapor."+(x.wa?"\nNomor WA penjual ditampilkan di halaman detail agar bisa dihubungi.":""));
+    alert("Ulasan terdeteksi sebagai laporan scam dan tercatat atas nama pelapor."+(x.wa?"\nNomor WA penjual ditampilkan di halaman ulasan agar bisa dihubungi.":""));
     if(confirm("Kirim laporan ini ke admin lewat WhatsApp sekarang?")){
-      openReport(t,i,`Kronologi (dari ulasan saya):\n${tx}\n\nBukti (tempel di sini): `);
+      openReport(t,i,`Kronologi (dari ulasan saya):\n${tx}`);
       document.getElementById("rp-n").value=n;document.getElementById("rp-w").value="0"+w.slice(2);
       return;
     }
   }
-  openDetail(t,i);
+  openReviews(t,i);
+}
+
+/* ====== GENERATE FOTO (DeepAI + cadangan Pollinations) ====== */
+let FOTO=JSON.parse(localStorage.getItem("ysfoto")||"[]").map(f=>({want:f.want||f.p||"",seed:f.seed||1,url:f.url||"",by:f.by||""})).filter(f=>f.want);
+const saveFoto=()=>{try{localStorage.setItem("ysfoto",JSON.stringify(FOTO.filter(f=>!f.pending).map(({want,seed,url,by})=>({want,seed,url,by}))))}catch(e){}};
+const pollUrl=f=>"https://image.pollinations.ai/prompt/"+encodeURIComponent(f.want+", photo")+`?width=512&height=512&seed=${f.seed}&model=turbo&nologo=true`;
+async function makeImage(f){
+  if(IMG_API_KEY){
+    const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),20000);
+    try{
+      const fd=new FormData();fd.append("text",f.want);
+      const r=await fetch("https://api.deepai.org/api/text2img",{method:"POST",headers:{"api-key":IMG_API_KEY},body:fd,signal:ctrl.signal});
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      const j=await r.json();
+      if(j&&j.output_url)return{url:j.output_url,by:"DeepAI"};
+      throw new Error("kosong");
+    }catch(e){}finally{clearTimeout(to)}
+  }
+  return{url:pollUrl(f),by:"Pollinations"};
+}
+async function runFoto(f){
+  f.pending=true;f.t0=Date.now();renderFoto();
+  const r=await makeImage(f);
+  f.url=r.url;f.by=r.by;f.pending=false;saveFoto();renderFoto();
+}
+function genFoto(){
+  const w=document.getElementById("f-want").value.trim();
+  if(w.length<2){alert("Tulis foto apa yang kamu inginkan");return}
+  const f={want:w,seed:Math.floor(Math.random()*1e6),url:"",by:""};
+  FOTO.unshift(f);FOTO=FOTO.slice(0,12);
+  runFoto(f);
+}
+function fotoDone(img,i){
+  img.classList.add("ok");img.parentNode.classList.add("done");
+  const f=FOTO[i];
+  if(f&&f.t0){const el=document.getElementById("ft-"+i);if(el)el.textContent="Selesai dalam "+((Date.now()-f.t0)/1000).toFixed(1)+" detik · "+(f.by||"");delete f.t0}
+}
+function fotoErr(img,i){
+  const f=FOTO[i];
+  if(f&&f.by!="Pollinations"){f.url=pollUrl(f);f.by="Pollinations";renderFoto();return}
+  img.parentNode.classList.add("err");
+}
+function renderFoto(){
+  document.getElementById("g-foto").innerHTML=FOTO.length?FOTO.map((f,i)=>`<div class="win" style="animation-delay:${Math.min(i,8)*.05}s;--c:var(--mag)">
+     <div class="bar"><span class="p">Foto #${FOTO.length-i}</span><button onclick="delFoto(${i})">x</button></div>
+     <div class="fimg" style="aspect-ratio:1/1">
+       ${f.pending?"":`<img alt="${esc(f.want)}" src="${esc(f.url||pollUrl(f))}" onload="fotoDone(this,${i})" onerror="fotoErr(this,${i})">`}
+     </div>
+     <div class="fcap"><b>${esc(f.want)}</b><div class="ftime" id="ft-${i}"></div></div>
+     <div class="btns"><button class="act" onclick="dlFoto(${i})">Download</button><button class="act ghost" onclick="window.open(FOTO[${i}].url||pollUrl(FOTO[${i}]),'_blank','noopener')">Buka</button><button class="act ghost" onclick="reFoto(${i})">Ulang</button></div></div>`).join("")
+   :`<div class="empty">Belum ada foto</div>`;
+  renderDash();
+}
+function reFoto(i){const f=FOTO[i];f.seed=Math.floor(Math.random()*1e6);f.url="";f.by="";runFoto(f)}
+function delFoto(i){FOTO.splice(i,1);saveFoto();renderFoto()}
+function clearFoto(){if(FOTO.length&&confirm("Hapus semua foto di daftar?")){FOTO=[];saveFoto();renderFoto()}}
+async function dlFoto(i){
+  const f=FOTO[i];if(f.pending)return;
+  const u=f.url||pollUrl(f);
+  try{const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ysufweb-foto-"+f.seed+".jpg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  catch(e){window.open(u,"_blank","noopener")}
+}
+
+/* ====== SKIP URL (dengan layar loading) ====== */
+const GATES=["linkvertise.com","linkvertise.net","link-to.net","direct-link.net","link-center.net","link-hub.net","loot-link.com","loot-links.com","lootlabs.gg","lootdest.org","lootdest.com","lootlink.org","work.ink","ouo.io","ouo.press","shrinkme.io","adfoc.us","bit.ly","tinyurl.com","t.co","cutt.ly","is.gd","rb.gy","shorturl.at","rebrand.ly"];
+const PKEYS=["url","u","r","link","dest","destination","to","target","redirect","redirect_uri","redirect_url","href","go","out","l","next","continue","q"];
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,"").toLowerCase()}catch(e){return""}};
+const isGate=u=>{const h=hostOf(u);return GATES.some(g=>h==g||h.endsWith("."+g))};
+function tryDecode(v){
+  if(!v)return null;
+  const c=[v];
+  try{c.push(decodeURIComponent(v))}catch(e){}
+  for(const s of [...c]){
+    try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const d=atob(b);if(/^https?:\/\/[^\s]+$/i.test(d))c.push(d)}catch(e){}
+  }
+  for(const s of c)if(/^https?:\/\/[^\s]+$/i.test(s))return s;
+  return null;
+}
+function unwrapOnce(u){
+  let url;try{url=new URL(u)}catch(e){return null}
+  for(const k of PKEYS){
+    const r=tryDecode(url.searchParams.get(k));
+    if(r&&r!==u)return{u:r,how:`parameter "${k}"`};
+  }
+  if(url.hash.length>8){const r=tryDecode(url.hash.slice(1));if(r&&r!==u)return{u:r,how:"fragment (#)"}}
+  return null;
+}
+async function viaApi(u){
+  if(!BYPASS_API)return null;
+  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),12000);
+  try{
+    const r=await fetch(BYPASS_API.replace("{url}",encodeURIComponent(u)),{signal:ctrl.signal});
+    if(!r.ok)return null;
+    const j=await r.json();
+    for(const k of ["result","destination","url","bypassed"]){
+      const v=j&&j[k];
+      if(typeof v=="string"&&/^https?:\/\//i.test(v)&&v!==u)return v;
+    }
+  }catch(e){}finally{clearTimeout(to)}
+  return null;
+}
+let SKIPH=JSON.parse(localStorage.getItem("ysskip")||"[]"),skipBusy=false;
+async function pasteUrl(){
+  try{const t=(await navigator.clipboard.readText()).trim();const a=document.getElementById("k-url");a.value=(a.value?a.value+"\n":"")+t}
+  catch(e){alert("Browser tidak mengizinkan akses clipboard. Tempel manual.")}
+}
+function stepsHtml(){return ["Memeriksa link","Membaca isi URL","Mengambil tujuan"].map((s,i)=>`<div class="stp" id="stp${i}"><b>${i+1}</b>${s}</div>`).join("")}
+function setStep(i,state){
+  for(let k=0;k<3;k++){const e=document.getElementById("stp"+k);if(!e)continue;
+    e.className="stp"+(k<i?" done":k==i?" "+state:"");
+    e.querySelector("b").textContent=k<i?"✔":(k+1)}
+}
+function resultHtml(raw,cur,steps){
+  const changed=cur!==raw,still=isGate(cur);
+  const warn=[];
+  if(still)warn.push("Tujuan akhir masih berupa link pendek/gerbang. Atur BYPASS_API agar bisa dilewati.");
+  if(/^http:\/\//i.test(cur))warn.push("Tujuan memakai http (tidak terenkripsi).");
+  const head=changed&&!still?"Berhasil: tujuan ditemukan":(changed?"Sebagian: tujuan baru ditemukan":"Tidak bisa dilewati dari browser");
+  return `<div class="res ${changed&&!still?"":"bad"}"><b>${head}</b>
+    <div>Asal: ${esc(hostOf(raw))}${isGate(raw)?" (link pendek/gerbang)":""}</div>
+    ${changed?`<div>Cara: ${esc(steps.join(" → "))}</div><div class="u">${esc(cur)}</div><div>Tujuan: <b>${esc(hostOf(cur))}</b></div>`
+      :`<div class="u">${esc(raw)}</div><div>Link ini tidak menyimpan tujuan di dalam URL-nya, jadi tidak bisa dibaca tanpa layanan bypass.</div>`}
+    ${warn.map(w=>`<div style="color:#b00">⚠ ${esc(w)}</div>`).join("")}
+    ${changed?`<div class="row"><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(cur))}">Buka</a><button class="btn sm gray" onclick="navigator.clipboard.writeText(${JSON.stringify(cur).replace(/</g,"\\u003c")});this.textContent='Tersalin'">Salin</button></div>`:""}</div>`;
+}
+async function skipUrl(){
+  if(skipBusy)return;
+  let lines=document.getElementById("k-url").value.split(/\n+/).map(s=>s.trim()).filter(Boolean).slice(0,10);
+  if(!lines.length){alert("Masukkan minimal satu URL");return}
+  const urls=[];
+  for(let l of lines){
+    if(!/^https?:\/\//i.test(l))l="https://"+l;
+    try{new URL(l);urls.push(l)}catch(e){}
+  }
+  if(!urls.length){alert("URL tidak valid");return}
+  skipBusy=true;
+  const form=document.getElementById("k-form"),load=document.getElementById("k-load"),res=document.getElementById("k-res");
+  form.style.display="none";res.innerHTML="";load.style.display="block";
+  load.innerHTML=`<div class="ld"><div class="spin"></div><h4>Sedang memproses...</h4><div class="sub" id="k-sub"></div>
+    <div class="pbar"><i id="k-bar"></i></div>${stepsHtml()}</div><div class="rh" id="k-rh">Hasil 0 / ${urls.length}</div><div id="k-list"></div>`;
+  const bar=document.getElementById("k-bar"),sub=document.getElementById("k-sub"),list=document.getElementById("k-list"),rh=document.getElementById("k-rh");
+  const N=urls.length,hist=[];
+  for(let n=0;n<N;n++){
+    const raw=urls[n];
+    sub.textContent=`Memproses link ${n+1} dari ${N} (satu per satu)`;
+    const prog=k=>{bar.style.width=(((n+k/3)/N)*100).toFixed(0)+"%"};
+    setStep(0,"on");prog(0);await sleep(550);
+    setStep(1,"on");prog(1);
+    let cur=raw,steps=[];
+    for(let r=0;r<6;r++){const w=unwrapOnce(cur);if(!w||w.u===cur)break;steps.push(w.how);cur=w.u}
+    await sleep(550);
+    setStep(2,"on");prog(2);
+    if(cur===raw||isGate(cur)){
+      const a=await viaApi(cur);
+      if(a){steps.push("layanan bypass (BYPASS_API)");cur=a}
+      else await sleep(450);
+    }else await sleep(300);
+    setStep(3,"done");prog(3);
+    list.insertAdjacentHTML("beforeend",resultHtml(raw,cur,steps));
+    rh.textContent=`Hasil ${n+1} / ${N}`;
+    if(cur!==raw)hist.push({from:raw,to:cur});
+    await sleep(250);
+  }
+  bar.style.width="100%";
+  await sleep(300);
+  const results=list.innerHTML,head=rh.textContent;
+  load.style.display="none";
+  res.innerHTML=`<div class="rh">${head}</div>${results}<div class="row"><button class="btn" style="flex:1;--c:var(--lime)" onclick="skipAgain()">Bypass lagi</button></div>`;
+  SKIPH=[...hist,...SKIPH].slice(0,10);try{localStorage.setItem("ysskip",JSON.stringify(SKIPH))}catch(e){}
+  renderSkipHist();
+  skipBusy=false;
+}
+function skipAgain(){
+  document.getElementById("k-form").style.display="block";
+  document.getElementById("k-res").innerHTML="";
+  document.getElementById("k-url").value="";
+  document.getElementById("screen").scrollTo({top:0,behavior:"smooth"});
+}
+function renderSkipHist(){
+  document.getElementById("k-hist").innerHTML=SKIPH.length?`<div class="sec">Riwayat</div>`+SKIPH.map((h,i)=>`<div class="h">${esc(h.from)}<br>→ <b>${esc(h.to)}</b>
+   <div class="row" style="margin-top:6px"><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(h.to))}">Buka</a><button class="btn sm gray" onclick="SKIPH.splice(${i},1);localStorage.setItem('ysskip',JSON.stringify(SKIPH));renderSkipHist()">Hapus</button></div></div>`).join(""):"";
 }
 
 /* ====== INTRO MANGA ====== */
@@ -533,12 +899,11 @@ let entered=false;
 function enter(){
   if(entered)return;entered=true;
   introEl.classList.add("hide");
-  document.getElementById("app").style.display="block";
-  ["akun","jasa","script","delta"].forEach(render);
+  ["akun","jasa","script","delta"].forEach(render);renderFoto();renderSkipHist();
   setTimeout(()=>introEl.remove(),800);
 }
 introEl.onclick=enter;
-setTimeout(enter,5400);
+setTimeout(enter,5200);
 </script>
 </body>
-</html>  
+</html>
